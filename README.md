@@ -8,7 +8,8 @@ This repository is deliberately built as **two independent Spring Boot applicati
 
 ---
 
-## <span style="color:hsl(14,80%,58%)">Table of Contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(14,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of Contents"></a></span>
 
 1. 🧰 [Tech Stack](#tech-stack)
 2. 🏗️ [Project Structure](#project-structure)
@@ -31,7 +32,7 @@ This repository is deliberately built as **two independent Spring Boot applicati
 ---
 
 <a id="tech-stack"></a>
-## <span style="color:hsl(151,80%,58%)">1. 🧰 Tech Stack</span>
+## <span style="color:hsl(151,80%,58%)">1. 🧰 <a name="h-01-tech-stack"><img src="images/icons/heading/README/01-tech-stack.svg" height="36" align="middle" alt="Tech Stack"></a></span>
 
 | Layer             | Technology                          |
 |-------------------|-------------------------------------|
@@ -48,7 +49,7 @@ This repository is deliberately built as **two independent Spring Boot applicati
 ---
 
 <a id="project-structure"></a>
-## <span style="color:hsl(289,80%,58%)">2. 🏗️ Project Structure</span>
+## <span style="color:hsl(289,80%,58%)">2. 🏗️ <a name="h-02-project-structure"><img src="images/icons/heading/README/02-project-structure.svg" height="36" align="middle" alt="Project Structure"></a></span>
 
 ```
 learning-graphql/
@@ -87,7 +88,7 @@ learning-graphql/
 ---
 
 <a id="design-patterns-gang-of-four"></a>
-## <span style="color:hsl(66,80%,50%)">3. 🏗️ Design Patterns (Gang of Four)</span>
+## <span style="color:hsl(66,80%,50%)">3. 🏗️ <a name="h-03-design-patterns-gang-of-four"><img src="images/icons/heading/README/03-design-patterns-gang-of-four.svg" height="36" align="middle" alt="Design Patterns (Gang of Four)"></a></span>
 
 | Pattern         | Where Applied                                                             |
 |-----------------|---------------------------------------------------------------------------|
@@ -100,7 +101,7 @@ learning-graphql/
 ---
 
 <a id="what-graphql-is-and-how-it-differs-from-rest"></a>
-## <span style="color:hsl(204,80%,58%)">4. 🌐 What GraphQL Is, and How It Differs From REST</span>
+## <span style="color:hsl(204,80%,58%)">4. 🌐 <a name="h-04-what-graphql-is-and-how-it-differs-from-rest"><img src="images/icons/heading/README/04-what-graphql-is-and-how-it-differs-from-rest.svg" height="36" align="middle" alt="What GraphQL Is, and How It Differs From REST"></a></span>
 
 GraphQL is a **query language for APIs** plus a server-side runtime for executing those queries against a **type system** that you define for your data (the *schema*). It was designed by Facebook to solve two chronic REST problems: **over-fetching** (a REST response returns whatever fields the endpoint author decided to include, whether the client needs them or not) and **under-fetching** (assembling a single UI view often means calling several REST endpoints and stitching the responses together on the client).
 
@@ -148,7 +149,7 @@ A **resolver** (Spring calls it a *data fetcher* under the hood, wrapping GraphQ
 ---
 
 <a id="the-schema-field-by-field"></a>
-## <span style="color:hsl(256,80%,58%)">5. 🗄️ The Schema, Field by Field</span>
+## <span style="color:hsl(256,80%,58%)">5. 🗄️ <a name="h-05-the-schema-field-by-field"><img src="images/icons/heading/README/05-the-schema-field-by-field.svg" height="36" align="middle" alt="The Schema, Field by Field"></a></span>
 
 The full schema, from `graphql-service1/src/main/resources/graphql/schema.graphqls`:
 
@@ -256,7 +257,7 @@ Reading this SDL closely tells you a lot before you even look at Java code:
 ---
 
 <a id="schema-type-relationships-er-diagram"></a>
-## <span style="color:hsl(34,80%,58%)">6. 🗄️ Schema Type Relationships (ER Diagram)</span>
+## <span style="color:hsl(34,80%,58%)">6. 🗄️ <a name="h-06-schema-type-relationships-er-diagram"><img src="images/icons/heading/README/06-schema-type-relationships-er-diagram.svg" height="36" align="middle" alt="Schema Type Relationships (ER Diagram)"></a></span>
 
 ```mermaid
 erDiagram
@@ -321,7 +322,7 @@ Notes on reading this diagram as an ER-style chart applied to a GraphQL schema: 
 ---
 
 <a id="how-spring-for-graphql-wires-a-schema-to-code"></a>
-## <span style="color:hsl(171,80%,58%)">7. 🗄️ How Spring for GraphQL Wires a Schema to Code</span>
+## <span style="color:hsl(171,80%,58%)">7. 🗄️ <a name="h-07-how-spring-for-graphql-wires-a-schema-to-code"><img src="images/icons/heading/README/07-how-spring-for-graphql-wires-a-schema-to-code.svg" height="36" align="middle" alt="How Spring for GraphQL Wires a Schema to Code"></a></span>
 
 Spring for GraphQL (the `spring-boot-starter-graphql` dependency in `graphql-service1/pom.xml`) is Spring's official integration on top of the reference `graphql-java` engine. At startup it:
 
@@ -342,7 +343,7 @@ public record StudentDto(Long id, String firstName, String lastName, String emai
 ---
 
 <a id="resolver-architecture-in-this-codebase"></a>
-## <span style="color:hsl(309,80%,58%)">8. 🏗️ Resolver Architecture in This Codebase</span>
+## <span style="color:hsl(309,80%,58%)">8. 🏗️ <a name="h-08-resolver-architecture-in-this-codebase"><img src="images/icons/heading/README/08-resolver-architecture-in-this-codebase.svg" height="36" align="middle" alt="Resolver Architecture in This Codebase"></a></span>
 
 ### <span style="color:hsl(86,80%,58%)">`HelloWorldGraphQlController` — the teaching controller</span>
 
@@ -433,7 +434,7 @@ public static StudentDto toDto(Student student) {
 ---
 
 <a id="query-execution-walkthrough-sequence-diagram"></a>
-## <span style="color:hsl(276,80%,58%)">9. 🔹 Query Execution Walkthrough (Sequence Diagram)</span>
+## <span style="color:hsl(276,80%,58%)">9. 🔹 <a name="h-09-query-execution-walkthrough-sequence-diagram"><img src="images/icons/heading/README/09-query-execution-walkthrough-sequence-diagram.svg" height="36" align="middle" alt="Query Execution Walkthrough (Sequence Diagram)"></a></span>
 
 Representative query — a client asks for a student's basic fields, computed full name, nested address, and Java-filtered subjects, all in one request:
 
@@ -502,7 +503,7 @@ The diagram deliberately shows **three separate `findByIdWithDetails(1)` calls f
 ---
 
 <a id="the-n1-problem-and-whether-dataloader-is-used-here"></a>
-## <span style="color:hsl(54,80%,50%)">10. 🔹 The N+1 Problem, and Whether DataLoader Is Used Here</span>
+## <span style="color:hsl(54,80%,50%)">10. 🔹 <a name="h-10-the-n-1-problem-and-whether-dataloader-is-used-here"><img src="images/icons/heading/README/10-the-n-1-problem-and-whether-dataloader-is-used-here.svg" height="36" align="middle" alt="The N+1 Problem, and Whether DataLoader Is Used Here"></a></span>
 
 **The problem, in general:** in GraphQL, resolving a list of parent objects and then resolving a child field *on each one* naturally produces one query for the list plus one query *per item* for the child field — "N+1" queries for N items, instead of 2 (or 1, with a join). This is the single most infamous GraphQL server-side performance trap, because the schema encourages exactly the nesting pattern that triggers it, and it's invisible from the client's side (the query still "looks like" one request).
 
@@ -553,7 +554,7 @@ Spring for GraphQL transparently wires `@BatchMapping` methods into a `DataLoade
 ---
 
 <a id="how-the-two-services-relate"></a>
-## <span style="color:hsl(191,80%,58%)">11. 🔹 How the Two Services Relate</span>
+## <span style="color:hsl(191,80%,58%)">11. 🔹 <a name="h-11-how-the-two-services-relate"><img src="images/icons/heading/README/11-how-the-two-services-relate.svg" height="36" align="middle" alt="How the Two Services Relate"></a></span>
 
 **They are two separate, independently-runnable Spring Boot applications — not a federated or composed GraphQL graph.** There is no Apollo Federation, no schema stitching, no `@link`/`@key` directive, and no gateway process anywhere in this repo (confirmed by grepping both modules for federation-related annotations/directives — none exist). Each module has its own `pom.xml`, its own `main()` (`GraphqlService1Application`, `GraphqlService2Application`), its own port, and its own `application.yml`.
 
@@ -635,7 +636,7 @@ sequenceDiagram
 ---
 
 <a id="error-handling"></a>
-## <span style="color:hsl(329,80%,58%)">12. ⚠️ Error Handling</span>
+## <span style="color:hsl(329,80%,58%)">12. ⚠️ <a name="h-12-error-handling"><img src="images/icons/heading/README/12-error-handling.svg" height="36" align="middle" alt="Error Handling"></a></span>
 
 `GraphQlExceptionHandler` extends Spring for GraphQL's [`DataFetcherExceptionResolverAdapter`][DataFetcherExceptionResolverAdapter] to translate Java exceptions thrown inside resolvers into GraphQL-spec-shaped errors (each with a `message`, a `path` pointing at the failing field, and an `extensions.classification`):
 
@@ -670,7 +671,7 @@ Because every field in `StudentDto` is nullable in the schema, a `getStudent` qu
 ---
 
 <a id="quick-start"></a>
-## <span style="color:hsl(106,80%,58%)">13. 🚀 Quick Start</span>
+## <span style="color:hsl(106,80%,58%)">13. 🚀 <a name="h-13-quick-start"><img src="images/icons/heading/README/13-quick-start.svg" height="36" align="middle" alt="Quick Start"></a></span>
 
 ### <span style="color:hsl(244,80%,58%)">1. Start infrastructure</span>
 
@@ -723,7 +724,7 @@ mvn verify   # `mvn test` skips the *IT classes (failsafe)
 ---
 
 <a id="graphql-api-reference"></a>
-## <span style="color:hsl(74,80%,58%)">14. 📚 GraphQL API Reference</span>
+## <span style="color:hsl(74,80%,58%)">14. 📚 <a name="h-14-graphql-api-reference"><img src="images/icons/heading/README/14-graphql-api-reference.svg" height="36" align="middle" alt="GraphQL API Reference"></a></span>
 
 ### <span style="color:hsl(211,80%,58%)">Schema</span>
 
@@ -809,7 +810,7 @@ Returns `data.getStudent: null` plus a populated top-level `errors` array (see [
 ---
 
 <a id="rest-api-service-2--graphql-client"></a>
-## <span style="color:hsl(126,80%,58%)">15. 🌐 REST API (Service 2 — GraphQL Client)</span>
+## <span style="color:hsl(126,80%,58%)">15. 🌐 <a name="h-15-rest-api-service-2-graphql-client"><img src="images/icons/heading/README/15-rest-api-service-2-graphql-client.svg" height="36" align="middle" alt="REST API (Service 2 — GraphQL Client)"></a></span>
 
 | Method | Path                           | Description                                   |
 |--------|--------------------------------|-----------------------------------------------|
@@ -822,7 +823,7 @@ Each of these routes is a thin `ClientController` handler that delegates straigh
 ---
 
 <a id="shedlock-distributed-scheduling"></a>
-## <span style="color:hsl(264,80%,58%)">16. ⏰ ShedLock Distributed Scheduling</span>
+## <span style="color:hsl(264,80%,58%)">16. ⏰ <a name="h-16-shedlock-distributed-scheduling"><img src="images/icons/heading/README/16-shedlock-distributed-scheduling.svg" height="36" align="middle" alt="ShedLock Distributed Scheduling"></a></span>
 
 <ul>
 
@@ -850,7 +851,7 @@ shedlock:
 ---
 
 <a id="observability"></a>
-## <span style="color:hsl(41,80%,58%)">17. 📈 Observability</span>
+## <span style="color:hsl(41,80%,58%)">17. 📈 <a name="h-17-observability"><img src="images/icons/heading/README/17-observability.svg" height="36" align="middle" alt="Observability"></a></span>
 
 <ul>
 
