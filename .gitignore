@@ -38,3 +38,6 @@ out/
 
 ### Maven ###
 target/
+
+### Logs ###
+logs/
