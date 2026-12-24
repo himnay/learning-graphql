@@ -21,7 +21,4 @@ public class Address {
 
     @Column(name = "city", nullable = false)
     private String city;
-
-    @OneToOne(mappedBy = "address")
-    private Student student;
 }

@@ -8,7 +8,7 @@
       "_id": "wrk_learning_0000000000000000000000000001",
       "_type": "workspace",
       "parentId": null,
-      "name": "learning-graphql :: REST",
+      "name": "learning-graphql :: GraphQL and REST",
       "scope": "collection",
       "created": 1784063187842,
       "modified": 1784063187842
@@ -19,7 +19,8 @@
       "parentId": "wrk_learning_0000000000000000000000000001",
       "name": "Base Environment",
       "data": {
-        "host": "localhost"
+        "host": "localhost",
+        "student_id": "1"
       },
       "created": 1784063187842,
       "modified": 1784063187842
@@ -38,7 +39,7 @@
       "parentId": "fld_learning_0000000000000000000000000003",
       "name": "GET /api/v1/students/{id}",
       "method": "GET",
-      "url": "http://{{ _.host }}:8081/api/v1/students/<id>",
+      "url": "http://{{ _.host }}:8081/api/v1/students/{{ _.student_id }}",
       "headers": [
         {
           "name": "Content-Type",
@@ -55,7 +56,7 @@
       "parentId": "fld_learning_0000000000000000000000000003",
       "name": "GET /api/v1/students/{id}/filter",
       "method": "GET",
-      "url": "http://{{ _.host }}:8081/api/v1/students/<id>/filter",
+      "url": "http://{{ _.host }}:8081/api/v1/students/{{ _.student_id }}/filter?subjectType=Java",
       "headers": [
         {
           "name": "Content-Type",
@@ -84,7 +85,99 @@
       "modified": 1784063187842,
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \n}"
+        "text": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Walker\",\n  \"email\": \"alice@example.com\",\n  \"street\": \"Baker St\",\n  \"city\": \"London\",\n  \"subjects\": [\n    {\n      \"subjectName\": \"Java\",\n      \"marksObtained\": 95.0\n    }\n  ]\n}"
+      }
+    },
+    {
+      "_id": "fld_learning_0000000000000000000000000007",
+      "_type": "request_group",
+      "parentId": "wrk_learning_0000000000000000000000000001",
+      "name": "graphql-service1 (:8080)",
+      "created": 1784063187842,
+      "modified": 1784063187842
+    },
+    {
+      "_id": "req_learning_0000000000000000000000000008",
+      "_type": "request",
+      "parentId": "fld_learning_0000000000000000000000000007",
+      "name": "getStudent",
+      "method": "POST",
+      "url": "http://{{ _.host }}:8080/graphql",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": 0,
+      "created": 1784063187842,
+      "modified": 1784063187842,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"query\": \"{ getStudent(id: \\\"1\\\") { fullName address { city } subjects(subjectType: Java) { marksObtained } } }\"\n}"
+      }
+    },
+    {
+      "_id": "req_learning_0000000000000000000000000009",
+      "_type": "request",
+      "parentId": "fld_learning_0000000000000000000000000007",
+      "name": "getStudent, unknown id",
+      "method": "POST",
+      "url": "http://{{ _.host }}:8080/graphql",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": 100,
+      "created": 1784063187842,
+      "modified": 1784063187842,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"query\": \"{ getStudent(id: \\\"9999\\\") { firstName } helloWorld }\"\n}"
+      }
+    },
+    {
+      "_id": "req_learning_0000000000000000000000000010",
+      "_type": "request",
+      "parentId": "fld_learning_0000000000000000000000000007",
+      "name": "authors with posts",
+      "method": "POST",
+      "url": "http://{{ _.host }}:8080/graphql",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": 200,
+      "created": 1784063187842,
+      "modified": 1784063187842,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"query\": \"{ authors { name posts { title author { name } } } }\"\n}"
+      }
+    },
+    {
+      "_id": "req_learning_0000000000000000000000000011",
+      "_type": "request",
+      "parentId": "fld_learning_0000000000000000000000000007",
+      "name": "createStudent",
+      "method": "POST",
+      "url": "http://{{ _.host }}:8080/graphql",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": 300,
+      "created": 1784063187842,
+      "modified": 1784063187842,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"query\": \"mutation CreateStudent($student: StudentInput!) { createStudent(student: $student) { id fullName } }\",\n  \"variables\": {\n    \"student\": {\n      \"firstName\": \"Alice\",\n      \"lastName\": \"Walker\",\n      \"email\": \"alice@example.com\",\n      \"street\": \"Baker St\",\n      \"city\": \"London\",\n      \"subjects\": [\n        {\n          \"subjectName\": \"Java\",\n          \"marksObtained\": 95.0\n        }\n      ]\n    }\n  }\n}"
       }
     }
   ]

@@ -6,7 +6,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
+/** Authors and their posts, kept in memory: the example is about batching, not about a database. */
 @Service
 public class AuthorService {
 
@@ -29,14 +31,17 @@ public class AuthorService {
         return AUTHORS;
     }
 
-    public List<PostDto> getPostsByAuthorId(String authorId) {
-        return POSTS_BY_AUTHOR.getOrDefault(authorId, List.of());
+    /** One lookup for the whole batch; with a database this would be "WHERE author_id IN (…)". */
+    public Map<AuthorDto, List<PostDto>> getPostsByAuthor(List<AuthorDto> authors) {
+        return authors.stream()
+                .collect(Collectors.toMap(author -> author, author -> POSTS_BY_AUTHOR.getOrDefault(author.id(), List.of())));
     }
 
-    public AuthorDto getAuthorById(String authorId) {
-        return AUTHORS.stream()
-                .filter(a -> a.id().equals(authorId))
-                .findFirst()
-                .orElse(null);
+    public Map<PostDto, AuthorDto> getAuthorByPost(List<PostDto> posts) {
+        Map<String, AuthorDto> authorsById = AUTHORS.stream()
+                .collect(Collectors.toMap(AuthorDto::id, author -> author));
+        return posts.stream()
+                .filter(post -> authorsById.containsKey(post.authorId()))   // left out: the field is null
+                .collect(Collectors.toMap(post -> post, post -> authorsById.get(post.authorId())));
     }
 }

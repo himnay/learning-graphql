@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Slf4j
 @Service
@@ -34,7 +35,8 @@ public class StudentServiceImpl implements StudentService {
     @Override
     @Transactional(readOnly = true)
     public StudentDto getStudent(Long id) {
-        return studentRepository.findByIdWithDetails(id)
+        return Optional.ofNullable(id)   // the schema doesn't require the id
+                .flatMap(studentRepository::findById)
                 .map(StudentMapper::toDto)
                 .orElseThrow(() -> new StudentNotFoundException(id));
     }
@@ -68,16 +70,16 @@ public class StudentServiceImpl implements StudentService {
         subjectRepository.saveAll(subjects);
         student.setLearningSubjects(subjects);
 
-        log.info("Created student [id={}, name={} {}]", student.getId(), student.getFirstName(), student.getLastName());
+        log.info("Created student [id={}]", student.getId());
         return StudentMapper.toDto(student);
     }
 
     @Override
     @Transactional(readOnly = true)
     public AddressDto getAddress(Long studentId) {
-        return studentRepository.findByIdWithDetails(studentId)
-                .map(s -> StudentMapper.toAddressDto(s.getAddress()))
-                .orElseThrow(() -> new StudentNotFoundException(studentId));
+        return addressRepository.findByStudentId(studentId)
+                .map(StudentMapper::toAddressDto)
+                .orElse(null);
     }
 
     @Override
@@ -85,11 +87,9 @@ public class StudentServiceImpl implements StudentService {
     public List<SubjectDto> getSubjects(Long studentId, SubjectEnum subjectType) {
         SubjectFilterStrategy strategy = SubjectFilterStrategy.of(subjectType);
 
-        return studentRepository.findByIdWithDetails(studentId)
-                .map(s -> s.getLearningSubjects().stream()
-                        .filter(strategy::test)
-                        .map(StudentMapper::toSubjectDto)
-                        .toList())
-                .orElseThrow(() -> new StudentNotFoundException(studentId));
+        return subjectRepository.findByStudentIdOrderById(studentId).stream()
+                .filter(strategy::test)
+                .map(StudentMapper::toSubjectDto)
+                .toList();
     }
 }

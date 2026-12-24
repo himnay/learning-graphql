@@ -1,11 +1,16 @@
 package com.org.graphql.controller;
 
+import jakarta.persistence.EntityManagerFactory;
+import org.hibernate.SessionFactory;
+import org.hibernate.stat.Statistics;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.web.client.RestClient;
@@ -33,10 +38,17 @@ class StudentGraphQlControllerIT {
         registry.add("spring.datasource.url", postgres::getJdbcUrl);
         registry.add("spring.datasource.username", postgres::getUsername);
         registry.add("spring.datasource.password", postgres::getPassword);
+        registry.add("spring.jpa.properties.hibernate.generate_statistics", () -> true);
     }
 
     @LocalServerPort
     int port;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @Autowired
+    EntityManagerFactory entityManagerFactory;
 
     RestClient restClient;
 
@@ -128,7 +140,10 @@ class StudentGraphQlControllerIT {
         @SuppressWarnings("unchecked")
         var student = (Map<String, Object>) ((Map<String, Object>) result.get("data")).get("createStudent");
         assertThat(student.get("firstName")).isEqualTo("Alice");
-        assertThat(student.get("id")).isNotNull();
+        var stored = graphql("{ getStudent(id: %s) { fullName address { street city } subjects { subjectName marksObtained } } }"
+                .formatted(student.get("id")));
+        assertThat(stored.get("data")).hasToString("{getStudent={fullName=Alice Walker, address={street=Baker St, city=London}, "
+                + "subjects=[{subjectName=Java, marksObtained=95.0}]}}");
     }
 
     @Test
@@ -164,7 +179,33 @@ class StudentGraphQlControllerIT {
     @DisplayName("getStudent returns a GraphQL error when the student id does not exist")
     void getStudent_notFound_returnsError() {
         var result = graphql("{ getStudent(id: \"9999\") { firstName } }");
-        assertThat(result.get("errors")).isNotNull();
+        assertThat(result.get("errors").toString()).contains("Student not found with id: 9999", "NOT_FOUND");
+    }
+
+    @Test
+    @DisplayName("fields the client leaves out cost nothing: the name alone loads the student row and no other")
+    void getStudent_loadsOnlyWhatWasAskedFor() {
+        Statistics statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+        statistics.clear();
+        graphql("{ getStudent(id: 1) { firstName } }");
+        assertThat(statistics.getEntityLoadCount()).isEqualTo(1);
+
+        statistics.clear();
+        graphql("{ getStudent(id: 1) { firstName address { city } subjects { subjectName } } }");
+        assertThat(statistics.getPrepareStatementCount()).isEqualTo(3);
+        assertThat(statistics.getEntityLoadCount()).isEqualTo(4);   // student, address, two subjects
+    }
+
+    @Test
+    @DisplayName("a student with an empty address, last name and subject name, as the database allows, is still readable")
+    void getStudent_withMissingOptionalData() {
+        Long id = jdbc.queryForObject("INSERT INTO student (first_name) VALUES ('Prince') RETURNING id", Long.class);
+        jdbc.update("INSERT INTO subject (marks_obtained, student_id) VALUES (50, ?)", id);
+
+        var result = graphql("{ getStudent(id: %d) { fullName address { city } subjects(subjectType: Java) { subjectName } } }".formatted(id));
+
+        assertThat(result).doesNotContainKey("errors");
+        assertThat(result.get("data")).hasToString("{getStudent={fullName=Prince, address=null, subjects=[]}}");
     }
 
     @Test
@@ -177,13 +218,14 @@ class StudentGraphQlControllerIT {
     }
 
     @Test
-    @DisplayName("authors query returns a non-empty list of authors")
+    @DisplayName("authors query returns every author with their own posts")
     void authors_returnsAuthorList() {
-        var result = graphql("{ authors { id name email } }");
+        var result = graphql("{ authors { name posts { title } } }");
         @SuppressWarnings("unchecked")
         var data = (Map<String, Object>) result.get("data");
         @SuppressWarnings("unchecked")
         var authors = (List<?>) data.get("authors");
-        assertThat(authors).isNotEmpty();
+        assertThat(authors).hasSize(2);
+        assertThat(authors.getLast()).hasToString("{name=John Smith, posts=[{title=Java 25 Features}]}");
     }
 }

@@ -17,7 +17,6 @@ public class GraphQLClientConfig {
     @Value("${graphql.server.url:http://localhost:8080/graphql}")
     private String graphQlServerUrl;
 
-    /** Defines the graph ql client bean. */
     @Bean
     public HttpGraphQlClient graphQlClient() {
         // Bounded timeouts: without them a stalled graphql-service1 would hold every request forever.

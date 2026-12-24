@@ -16,6 +16,6 @@ public interface SubjectFilterStrategy {
         if (subjectType == null || subjectType == SubjectEnum.All) {
             return subject -> true;
         }
-        return subject -> subject.getSubjectName().equals(subjectType.name());
+        return subject -> subjectType.name().equals(subject.getSubjectName());
     }
 }

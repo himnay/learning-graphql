@@ -5,10 +5,11 @@ import com.org.graphql.model.PostDto;
 import com.org.graphql.service.AuthorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
-import org.springframework.graphql.data.method.annotation.SchemaMapping;
+import org.springframework.graphql.data.method.annotation.BatchMapping;
 import org.springframework.stereotype.Controller;
 
 import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequiredArgsConstructor
@@ -16,21 +17,19 @@ public class AuthorGraphQlController {
 
     private final AuthorService authorService;
 
-    /** Returns the authors. */
     @QueryMapping
     public List<AuthorDto> authors() {
         return authorService.getAllAuthors();
     }
 
-    /** Returns the posts. */
-    @SchemaMapping(typeName = "Author", field = "posts")
-    public List<PostDto> posts(AuthorDto author) {
-        return authorService.getPostsByAuthorId(author.id());
+    /** Called once with all the authors of a query, not once per author. */
+    @BatchMapping(typeName = "Author", field = "posts")
+    public Map<AuthorDto, List<PostDto>> posts(List<AuthorDto> authors) {
+        return authorService.getPostsByAuthor(authors);
     }
 
-    /** Returns the author. */
-    @SchemaMapping(typeName = "Post", field = "author")
-    public AuthorDto author(PostDto post) {
-        return authorService.getAuthorById(post.authorId());
+    @BatchMapping(typeName = "Post", field = "author")
+    public Map<PostDto, AuthorDto> author(List<PostDto> posts) {
+        return authorService.getAuthorByPost(posts);
     }
 }

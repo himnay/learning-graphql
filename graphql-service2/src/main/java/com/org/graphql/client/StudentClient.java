@@ -15,7 +15,7 @@ public class StudentClient {
 
     private final HttpGraphQlClient graphQlClient;
 
-    public Mono<StudentDto> getStudent(Integer id) {
+    public Mono<StudentDto> getStudent(Long id) {
         log.info("Fetching student via GraphQL client [id={}]", id);
         return graphQlClient
                 .document("""
@@ -32,7 +32,7 @@ public class StudentClient {
                 .toEntity(StudentDto.class);
     }
 
-    public Mono<StudentDto> getStudentWithSubjectFilter(Integer id, String subjectType) {
+    public Mono<StudentDto> getStudentWithSubjectFilter(Long id, String subjectType) {
         log.info("Fetching student with filter via GraphQL client [id={}, filter={}]", id, subjectType);
         return graphQlClient
                 .document("""
@@ -50,9 +50,8 @@ public class StudentClient {
                 .toEntity(StudentDto.class);
     }
 
-    /** Creates student. */
     public Mono<StudentDto> createStudent(StudentInput input) {
-        log.info("Creating student via GraphQL client [firstName={}]", input.getFirstName());
+        log.info("Creating student via GraphQL client");
         return graphQlClient
                 .document("""
                         mutation CreateStudent($student: StudentInput!) {

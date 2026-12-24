@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.graphql.execution.DataFetcherExceptionResolverAdapter;
 import org.springframework.graphql.execution.ErrorType;
 import org.springframework.stereotype.Component;
+import org.springframework.validation.BindException;
 
 import java.util.stream.Collectors;
 
@@ -31,6 +32,15 @@ public class GraphQlExceptionHandler extends DataFetcherExceptionResolverAdapter
                     .sorted()
                     .collect(Collectors.joining("; "));
             log.warn("GraphQL error - invalid input: {}", message);
+            return GraphqlErrorBuilder.newError(env)
+                    .errorType(ErrorType.BAD_REQUEST)
+                    .message(message)
+                    .build();
+        }
+        if (ex instanceof BindException invalid) {
+            // An argument that can't be converted to its Java type, e.g. getStudent(id: "abc")
+            String message = "Invalid value in: " + String.join(", ", env.getArguments().keySet());
+            log.warn("GraphQL error - {} [{} errors]", message, invalid.getErrorCount());
             return GraphqlErrorBuilder.newError(env)
                     .errorType(ErrorType.BAD_REQUEST)
                     .message(message)

@@ -69,6 +69,12 @@ management:
       percentiles-histogram:
         http.server.requests: true
 
+# What one GraphQL request may cost, see GraphQlLimitsConfig
+graphql:
+  limits:
+    max-depth: 20
+    max-complexity: 300
+
 shedlock:
   default-lock-at-most-for: 30s
   default-lock-at-least-for: 10s
