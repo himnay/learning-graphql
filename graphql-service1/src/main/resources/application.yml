@@ -84,6 +84,12 @@ shedlock:
     lock-at-least-for: 10s
 
 logging:
+  file:
+    path: ${LOG_DIR:logs}   # used in logback-spring.xml
+  structured:
+    json:
+      add:
+        service: ${spring.application.name}   # to search by application in Splunk
   level:
     com.org.graphql: DEBUG
     org.flywaydb: INFO
