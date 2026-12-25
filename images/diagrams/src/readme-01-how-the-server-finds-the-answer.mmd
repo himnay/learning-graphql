@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant C as Client
+    participant E as GraphQL engine
+    participant S as Student controller<br/>and service
+    participant D as PostgreSQL
+
+    C->>E: POST /graphql, query for student 1
+    E->>E: check the query against<br/>the schema and the limits
+    E->>S: getStudent(1)
+    S->>D: select the student
+    S-->>E: StudentDto
+    E->>S: fullName(student)
+    S-->>E: "John Smith"
+    E->>S: address(student)
+    S->>D: select the address
+    S-->>E: AddressDto
+    E->>S: subjects(student, Java)
+    S->>D: select the subjects
+    S-->>E: only the Java subject
+    E-->>C: data in the shape of the query

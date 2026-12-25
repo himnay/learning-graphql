@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant E as GraphQL engine
+    participant L as DataLoader
+    participant A as Author controller<br/>and service
+
+    E->>A: authors()
+    A-->>E: author 1, author 2
+    E->>L: posts of author 1?
+    E->>L: posts of author 2?
+    Note over L: waits until every author<br/>on this level has asked
+    L->>A: posts(author 1, author 2)
+    A-->>L: posts for each author
+    L-->>E: posts of author 1, posts of author 2

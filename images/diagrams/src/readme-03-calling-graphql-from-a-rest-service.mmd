@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant U as REST caller
+    participant B as graphql-service2
+    participant S as graphql-service1
+
+    U->>B: GET /api/v1/students/1/filter?subjectType=Java
+    B->>S: POST /graphql, query and variables
+    S-->>B: data
+    B-->>U: 200, the student as JSON
+
+    U->>B: GET /api/v1/students/9999
+    B->>S: POST /graphql, query and variables
+    S-->>B: 200, errors: NOT_FOUND
+    B-->>U: 404

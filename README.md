@@ -159,28 +159,7 @@ public record StudentDto(Long id, String firstName, String lastName, String emai
 
 This is the whole way of our query:
 
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant E as GraphQL engine
-    participant S as Student controller<br/>and service
-    participant D as PostgreSQL
-
-    C->>E: POST /graphql, query for student 1
-    E->>E: check the query against<br/>the schema and the limits
-    E->>S: getStudent(1)
-    S->>D: select the student
-    S-->>E: StudentDto
-    E->>S: fullName(student)
-    S-->>E: "John Smith"
-    E->>S: address(student)
-    S->>D: select the address
-    S-->>E: AddressDto
-    E->>S: subjects(student, Java)
-    S->>D: select the subjects
-    S-->>E: only the Java subject
-    E-->>C: data in the shape of the query
-```
+<img src="images/diagrams/readme-01-how-the-server-finds-the-answer.jpg" width="1000" alt="How the Server Finds the Answer">
 
 If the query doesn't fit the schema, no resolver runs at all. And **a field the client leaves out costs nothing**: for `{ getStudent(id: "1") { firstName } }` only the first of the three selects is sent.
 
@@ -208,21 +187,7 @@ public Map<AuthorDto, List<PostDto>> posts(List<AuthorDto> authors) {
 }
 ```
 
-```mermaid
-sequenceDiagram
-    participant E as GraphQL engine
-    participant L as DataLoader
-    participant A as Author controller<br/>and service
-
-    E->>A: authors()
-    A-->>E: author 1, author 2
-    E->>L: posts of author 1?
-    E->>L: posts of author 2?
-    Note over L: waits until every author<br/>on this level has asked
-    L->>A: posts(author 1, author 2)
-    A-->>L: posts for each author
-    L-->>E: posts of author 1, posts of author 2
-```
+<img src="images/diagrams/readme-02-lists-without-n-1-calls.jpg" width="914" alt="Lists Without N+1 Calls">
 
 The class that waits and collects is a [`DataLoader`][DataLoader]. Spring creates one per request and field. It also remembers its results during that request, so it never asks for the same author twice.
 
@@ -330,22 +295,7 @@ return graphQlClient
 
 Values from the caller are sent as **variables**, never pasted into the text of the query. Otherwise a caller could change the query itself, as with SQL injection.
 
-```mermaid
-sequenceDiagram
-    participant U as REST caller
-    participant B as graphql-service2
-    participant S as graphql-service1
-
-    U->>B: GET /api/v1/students/1/filter?subjectType=Java
-    B->>S: POST /graphql, query and variables
-    S-->>B: data
-    B-->>U: 200, the student as JSON
-
-    U->>B: GET /api/v1/students/9999
-    B->>S: POST /graphql, query and variables
-    S-->>B: 200, errors: NOT_FOUND
-    B-->>U: 404
-```
+<img src="images/diagrams/readme-03-calling-graphql-from-a-rest-service.jpg" width="1000" alt="Calling GraphQL From a REST Service">
 
 A REST caller expects a proper HTTP status. [ClientController](graphql-service2/src/main/java/com/org/graphql/controller/ClientController.java) translates:
 
