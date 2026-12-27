@@ -60,6 +60,11 @@ With GraphQL, **the client describes the answer it wants**, and gets that in one
 
 The answer has the shape of the query. This is the query we will follow through the server.
 
+<img src="images/tables/README/why-graphql.webp" width="700" alt="Table: Why GraphQL? (Address, Who chooses the fields, Reading or changing, Contract, A new field, HTTP caching)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Why GraphQL? -->
 | | REST | GraphQL |
 |---|---|---|
 | Address | One URL per resource | One URL for everything: `POST /graphql` |
@@ -68,6 +73,8 @@ The answer has the shape of the query. This is the query we will follow through 
 | Contract | Optional, for example OpenAPI | Always there: the schema |
 | A new field | May need a new version of the API | Added to the schema; existing queries don't notice |
 | HTTP caching | Works for every `GET` | Needs extra work, because everything is a `POST` |
+
+</details>
 
 GraphQL replaces only the outer layer of an application. The business rules, including who may see what, stay in the services below it, as they would with REST:
 
@@ -208,10 +215,17 @@ With REST, the server decides how much work a request can cause. With GraphQL th
 
 [GraphQlLimitsConfig](graphql-service1/src/main/java/com/org/graphql/config/GraphQlLimitsConfig.java) sets two limits, and [QueryLimitsInstrumentation](graphql-service1/src/main/java/com/org/graphql/config/QueryLimitsInstrumentation.java) checks both before the first resolver runs:
 
+<img src="images/tables/README/limits-what-one-query-may-cost.webp" width="700" alt="Table: Limits: What One Query May Cost (graphql.limits.max-depth, graphql.limits.max-complexity)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Limits: What One Query May Cost -->
 | Setting in `application.yml` | Default | What it counts |
 |---|---|---|
 | `graphql.limits.max-depth` | 20 | Levels of nesting |
 | `graphql.limits.max-complexity` | 300 | All the fields in the query, with every alias and every use of a fragment |
+
+</details>
 
 A query over a limit gets an error such as `maximum query depth exceeded 24 > 20` and no data.
 
@@ -249,6 +263,11 @@ Only a query that was refused before it started, because of the schema or a limi
 
 [GraphQlExceptionHandler](graphql-service1/src/main/java/com/org/graphql/exception/GraphQlExceptionHandler.java) turns exceptions into these errors. The `classification` tells the client whose fault it was:
 
+<img src="images/tables/README/when-something-fails.webp" width="700" alt="Table: When Something Fails (The student doesn't exist, A value breaks a rule, such as @Email, An argument has the wrong type, such as id: &quot;abc&quot;, The query doesn't fit the schema, The query is over a limit, Anything …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: When Something Fails -->
 | What happened | `classification` | Message |
 |---|---|---|
 | The student doesn't exist | `NOT_FOUND` | `Student not found with id: 9999` |
@@ -257,6 +276,8 @@ Only a query that was refused before it started, because of the schema or a limi
 | The query doesn't fit the schema | `ValidationError`, from graphql-java | What doesn't fit |
 | The query is over a limit | `ExecutionAborted`, from graphql-java | Which limit |
 | Anything else | `INTERNAL_ERROR` | Only `Internal server error` |
+
+</details>
 
 The last line matters for security. The text of an unexpected exception can contain table names or addresses, so it goes to the log and not to the client.
 
@@ -299,12 +320,19 @@ Values from the caller are sent as **variables**, never pasted into the text of 
 
 A REST caller expects a proper HTTP status. [ClientController](graphql-service2/src/main/java/com/org/graphql/controller/ClientController.java) translates:
 
+<img src="images/tables/README/a-rest-caller-expects-a-proper-http-status-clientc.webp" width="700" alt="Table: How ClientController translates errors to an HTTP status (NOT_FOUND, BAD_REQUEST, or ValidationError for a value that doesn't fit the schema, Any other error, No connection within 5 seconds, or …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: How ClientController translates errors to an HTTP status -->
 | Answer from `graphql-service1` | Status for the REST caller |
 |---|---|
 | `NOT_FOUND` | 404 |
 | `BAD_REQUEST`, or `ValidationError` for a value that doesn't fit the schema | 400 |
 | Any other error | 502 |
 | No connection within 5 seconds, or no answer within 10 | 502, without the server's address |
+
+</details>
 
 The queries in `StudentClient` are only text, so the compiler can't tell when the schema has moved on. `StudentApiContractTest` can: it runs each of them against the server's real schema file.
 
@@ -341,11 +369,18 @@ java -jar graphql-service1/target/graphql-service1-0.0.1-SNAPSHOT.jar
 java -jar graphql-service2/target/graphql-service2-0.0.1-SNAPSHOT.jar
 ```
 
+<img src="images/tables/README/quick-start.webp" width="700" alt="Table: Quick Start (Query editor (GraphiQL), GraphQL API, REST API)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Quick Start -->
 | What | Where |
 |---|---|
 | Query editor (GraphiQL) | http://localhost:8080/graphiql |
 | GraphQL API | `POST` http://localhost:8080/graphql |
 | REST API | http://localhost:8081/api/v1/students/1 |
+
+</details>
 
 GraphiQL loads its files from the internet. The first start creates the tables and four students, with the ids 1 to 4 (Flyway, [db/migration](graphql-service1/src/main/resources/db/migration)).
 
@@ -357,6 +392,11 @@ GraphiQL loads its files from the internet. The first start creates the tables a
 
 ### <span style="color:hsl(80,80%,58%)">GraphQL, port 8080</span>
 
+<img src="images/tables/README/graphql-port-8080.webp" width="700" alt="Table: GraphQL, port 8080 (getStudent(id), authors, helloWorld, names, message, fullName(firstName, lastName), fullNameRequestObject(request), createStudent(student) (mutation))">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: GraphQL, port 8080 -->
 | Field | Returns |
 |---|---|
 | `getStudent(id)` | One student |
@@ -365,6 +405,8 @@ GraphiQL loads its files from the internet. The first start creates the tables a
 | `fullName(firstName, lastName)` | The two names joined |
 | `fullNameRequestObject(request)` | The same, with one `input` object as the argument |
 | `createStudent(student)` (mutation) | The new student |
+
+</details>
 
 To create a student, send this mutation:
 
@@ -394,11 +436,18 @@ with these variables:
 
 ### <span style="color:hsl(217,80%,58%)">REST, port 8081</span>
 
+<img src="images/tables/README/rest-port-8081.webp" width="700" alt="Table: REST, port 8081 (GET, GET, POST)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: REST, port 8081 -->
 | Method | Path | What it does |
 |---|---|---|
 | GET | `/api/v1/students/{id}` | One student with all subjects |
 | GET | `/api/v1/students/{id}/filter?subjectType=Java` | One student with only these subjects |
 | POST | `/api/v1/students` | Creates a student; the body is the `student` object from above |
+
+</details>
 
 [insomnia-collection.json](insomnia-collection.json) has the requests of both APIs for the Insomnia client.
 
@@ -428,10 +477,17 @@ The second setting covers small differences between the machines' clocks: a job 
 
 Both services publish their metrics at `/actuator/prometheus`. Prometheus and Grafana start with `docker compose up -d`:
 
+<img src="images/tables/README/monitoring.webp" width="700" alt="Table: Monitoring (Prometheus, Grafana)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Monitoring -->
 | Tool | URL |
 |---|---|
 | Prometheus | http://localhost:9091 |
 | Grafana | http://localhost:3001 (admin / admin) |
+
+</details>
 
 Grafana already knows Prometheus as a data source. For a first dashboard, import number 19004 (Spring Boot).
 
@@ -458,12 +514,19 @@ Splunk reads the folder `logs` of this repo. `mvn spring-boot:run` always writes
 
 `mvn verify` runs all the tests and needs Docker. `mvn test` leaves out the test with a database.
 
+<img src="images/tables/README/tests.webp" width="700" alt="Table: Tests (GraphQlApiTest, StudentGraphQlControllerIT, StudentApiContractTest, ClientControllerTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Tests -->
 | Test | What it checks |
 |---|---|
 | `GraphQlApiTest` | Batching, limits and errors, with the real schema but without a database |
 | `StudentGraphQlControllerIT` | The whole server against PostgreSQL in a container (Testcontainers) |
 | `StudentApiContractTest` | The REST service's queries against the server's schema, and the HTTP status for each kind of error |
 | `ClientControllerTest` | The translation of a GraphQL error into an HTTP status |
+
+</details>
 
 ---
 
@@ -474,6 +537,11 @@ Splunk reads the folder `logs` of this repo. `mvn spring-boot:run` always writes
 
 ### <span style="color:hsl(182,80%,58%)">Versions (as of 2026)</span>
 
+<img src="images/tables/README/versions-as-of-2026.webp" width="700" alt="Table: Versions (as of 2026) (Java, Spring Boot, Spring for GraphQL, PostgreSQL, ShedLock)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Versions (as of 2026) -->
 | Technology | Version |
 |---|---|
 | Java | 27, with virtual threads |
@@ -481,6 +549,8 @@ Splunk reads the folder `logs` of this repo. `mvn spring-boot:run` always writes
 | Spring for GraphQL | 2.0.6, on graphql-java 25.1 |
 | PostgreSQL | 19 in `docker-compose.yml`, 18 in the tests |
 | ShedLock | 7.11.0 |
+
+</details>
 
 ### <span style="color:hsl(319,80%,58%)">Where to find what</span>
 
@@ -506,11 +576,18 @@ docker-compose.yml              PostgreSQL, Prometheus, Grafana
 
 ### <span style="color:hsl(96,80%,58%)">Design patterns in the code</span>
 
+<img src="images/tables/README/design-patterns-in-the-code.webp" width="700" alt="Table: Design patterns in the code (Strategy, Template Method, Builder)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Design patterns in the code -->
 | Pattern (GoF, "Gang of Four") | Where |
 |---|---|
 | Strategy | [SubjectFilterStrategy](graphql-service1/src/main/java/com/org/graphql/strategy/SubjectFilterStrategy.java): the rule that decides which subjects to keep |
 | Template Method | [AbstractScheduler](graphql-service1/src/main/java/com/org/graphql/scheduler/base/AbstractScheduler.java) measures and logs; the subclass does the work |
 | Builder | Lombok's [`@Builder`][Builder] on the entities |
+
+</details>
 
 <!-- Library classes mentioned above, linked to their source at the versions this project builds with. -->
 
