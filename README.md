@@ -358,9 +358,11 @@ These things are missing on purpose, to keep the example small. A real API needs
 You need Java 27, Maven and Docker. Start the database and build the project:
 
 ```bash
-docker compose up -d postgres
+docker compose -f docker-compose.postgres.yml up -d --wait
 mvn clean verify
 ```
+
+The database is a PostgreSQL container that all my projects share (`docker-compose.postgres.yml`, the same file in every repo). If it runs already, the command changes nothing. The tables of this project are in the schema `graphql`.
 
 Then start the two services in two terminals:
 
@@ -547,7 +549,7 @@ Splunk reads the folder `logs` of this repo. `mvn spring-boot:run` always writes
 | Java | 27, with virtual threads |
 | Spring Boot | 4.1.2 |
 | Spring for GraphQL | 2.0.6, on graphql-java 25.1 |
-| PostgreSQL | 19 in `docker-compose.yml`, 18 in the tests |
+| PostgreSQL | 19 in `docker-compose.postgres.yml`, 18 in the tests |
 | ShedLock | 7.11.0 |
 
 </details>
@@ -571,7 +573,8 @@ graphql-service2/               the REST service
   src/main/java/com/org/graphql/
     client/StudentClient        the GraphQL queries
     controller/                 REST endpoints
-docker-compose.yml              PostgreSQL, Prometheus, Grafana
+docker-compose.postgres.yml     PostgreSQL, shared by all projects
+docker-compose.yml              Prometheus, Grafana
 ```
 
 ### <span style="color:hsl(96,80%,58%)">Design patterns in the code</span>
