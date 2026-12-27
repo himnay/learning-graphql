@@ -1,17 +1,18 @@
-   ____                 _      ___  _
-  / ___|_ __ __ _ _ __| |__  / _ \| |
- | |  _| '__/ _` | '_ \ '_ \| | | | |
- | |_| | | | (_| | |_) | | | | |_| | |___
-  \____|_|  \__,_| .__/|_| |_|\__\_\_____|
-                 |_|
-  ____                  _            ____
- / ___|  ___ _ ____   _(_) ___ ___  |___ \
- \___ \ / _ \ '__\ \ / / |/ __/ _ \   __) |
-  ___) |  __/ |   \ V /| | (_|  __/  / __/
- |____/ \___|_|    \_/ |_|\___\___|  |_____|
-
- :: GraphQL Service 2 (Client) ::  (v0.0.1-SNAPSHOT)
- :: Spring Boot ::                 (${spring-boot.version})
- :: Java ::                        (${java.version})
- :: Port ::                        8081
- :: GraphQL Server ::              http://localhost:8080/graphql
+${AnsiColor.226}   ____                 _      ___  _
+${AnsiColor.226}  / ___|_ __ __ _ _ __| |__  / _ \| |
+${AnsiColor.220} | |  _| '__/ _` | '_ \ '_ \| | | | |
+${AnsiColor.220} | |_| | | | (_| | |_) | | | | |_| | |___
+${AnsiColor.214}  \____|_|  \__,_| .__/|_| |_|\__\_\_____|
+${AnsiColor.214}                 |_|
+${AnsiColor.214}  ____                  _            ____
+${AnsiColor.208} / ___|  ___ _ ____   _(_) ___ ___  |___ \
+${AnsiColor.208} \___ \ / _ \ '__\ \ / / |/ __/ _ \   __) |
+${AnsiColor.203}  ___) |  __/ |   \ V /| | (_|  __/  / __/
+${AnsiColor.203} |____/ \___|_|    \_/ |_|\___\___|  |_____|
+${AnsiColor.DEFAULT}
+${AnsiColor.GREEN} :: graphql-service2 ::${AnsiColor.DEFAULT}   (v0.0.1-SNAPSHOT)
+${AnsiColor.GREEN} :: Spring Boot ::${AnsiColor.DEFAULT}        (${spring-boot.version})
+${AnsiColor.GREEN} :: Java ::${AnsiColor.DEFAULT}               (${java.version})
+${AnsiColor.GREEN} :: Port ::${AnsiColor.DEFAULT}               ${server.port:8080}
+${AnsiColor.GREEN} :: GraphQL Server ::${AnsiColor.DEFAULT}     http://localhost:8080/graphql
+${AnsiColor.GREEN} :: Profile ::${AnsiColor.DEFAULT}            ${spring.profiles.active:default}
