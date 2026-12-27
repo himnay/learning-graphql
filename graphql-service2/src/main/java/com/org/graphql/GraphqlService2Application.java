@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 class GraphqlService2Application {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SpringApplication.run(GraphqlService2Application.class, args);
     }
 }
